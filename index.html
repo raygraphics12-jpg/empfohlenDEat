@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<title>Empfohlen – Werde fürs Ansehen von Videos bezahlt</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#0c0c0c;
+  --card:#161616;
+  --fg:#f0f0f0;
+  --muted:#888;
+  --primary:#00c84f;
+  --primary-fg:#000;
+  --border:#252525;
+  --star:#f5c518;
+  --hot:#ff4500;
+  --muted-bg:#1a1a1a;
+}
+
+body{
+  background:var(--bg);
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  color:var(--fg);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  -webkit-font-smoothing:antialiased;
+}
+
+.page{
+  width:100%;
+  max-width:430px;
+  background:linear-gradient(180deg,#0c0c0c 0%,#101010 50%,#0c0c0c 100%);
+  min-height:100vh;
+  padding:24px 16px 130px;
+  display:flex;
+  flex-direction:column;
+  gap:22px;
+  position:relative;
+}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ctaPulse{0%,100%{box-shadow:0 0 22px rgba(0,200,79,0.45)}50%{box-shadow:0 0 44px rgba(0,200,79,0.75),0 0 0 6px rgba(0,200,79,0.08)}}
+@keyframes logoGlow{0%,100%{box-shadow:0 0 12px rgba(0,200,79,0.35)}50%{box-shadow:0 0 24px rgba(0,200,79,0.65)}}
+@keyframes timerTick{0%,49%{opacity:1}50%,99%{opacity:.4}100%{opacity:1}}
+
+.f0{animation:fadeUp .5s ease both 0ms}
+.f1{animation:fadeUp .5s ease both 80ms}
+.f2{animation:fadeUp .5s ease both 160ms}
+.f3{animation:fadeUp .5s ease both 240ms}
+.f4{animation:fadeUp .5s ease both 340ms}
+.f5{animation:fadeUp .5s ease both 440ms}
+.f6{animation:fadeUp .5s ease both 540ms}
+.f7{animation:fadeUp .5s ease both 640ms}
+
+.header{display:flex;align-items:center;justify-content:space-between}
+.logo-wrap{display:flex;align-items:center;gap:8px}
+.logo-img{width:32px;height:32px;border-radius:9px;animation:logoGlow 2.5s ease-in-out infinite;object-fit:cover}
+.logo-name{font-size:18px;font-weight:800;letter-spacing:-0.4px}
+
+.timer{
+  display:flex;align-items:center;gap:5px;
+  border:1px solid var(--border);
+  background:rgba(22,22,22,.7);
+  border-radius:99px;
+  padding:6px 12px;
+}
+.timer svg{width:13px;height:13px;stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.timer-label{font-size:11px;color:var(--muted)}
+.timer-time{font-size:11px;font-weight:800;color:var(--fg);animation:timerTick 1s step-end infinite}
+
+.trust-wrap{display:flex;justify-content:center}
+.trust-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  border:1px solid rgba(0,200,79,.28);
+  background:rgba(0,200,79,.09);
+  border-radius:99px;
+  padding:8px 16px;
+}
+.trust-badge svg{width:13px;height:13px;stroke:var(--primary);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.trust-text{font-size:11px;font-weight:600;color:var(--primary)}
+
+.hero{text-align:center;display:flex;flex-direction:column;gap:11px}
+.hero h1{font-size:26px;font-weight:900;line-height:1.14;letter-spacing:-0.5px}
+.hero h1 span{color:var(--primary)}
+.hero p{font-size:13px;color:var(--muted);line-height:1.65;padding:0 8px}
+
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;
+  border:1px solid var(--border);
+  background:rgba(22,22,22,.5);
+  border-radius:99px;
+  padding:7px 12px;
+}
+.pill svg{width:13px;height:13px;stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pill span{font-size:11px;font-weight:600;color:var(--muted)}
+
+.section-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--muted)}
+.offers{display:flex;flex-direction:column;gap:10px}
+.offer-card{
+  display:flex;align-items:center;gap:12px;
+  border:1px solid var(--border);
+  background:rgba(22,22,22,.5);
+  border-radius:16px;
+  padding:14px;
+  cursor:pointer;
+  transition:transform .12s,border-color .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.offer-card:active{transform:scale(.975)}
+.offer-card.highlight{border-color:rgba(0,200,79,.38);background:rgba(22,22,22,.72)}
+.offer-img{width:48px;height:48px;border-radius:12px;object-fit:cover;flex-shrink:0}
+.offer-info{flex:1;min-width:0}
+.offer-row{display:flex;align-items:center;gap:8px}
+.offer-name{font-size:14px;font-weight:700}
+.hot-badge{background:var(--hot);border-radius:99px;padding:2px 8px;font-size:10px;font-weight:800;color:#fff;text-transform:uppercase;letter-spacing:.05em}
+.offer-sub{font-size:12px;color:var(--muted);margin-top:3px}
+.offer-right{text-align:right;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.offer-price{font-size:16px;font-weight:800;color:var(--primary)}
+.star-row{display:flex;align-items:center;gap:3px}
+.star-row svg{width:11px;height:11px;fill:var(--star)}
+.star-row span{font-size:11px;color:var(--muted)}
+.chevron-icon{width:15px;height:15px;flex-shrink:0;stroke:var(--muted);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* video feed */
+.video-feed{display:flex;flex-direction:column;gap:10px}
+.vcard{border:1px solid var(--border);background:rgba(22,22,22,.5);border-radius:16px;overflow:hidden;cursor:pointer;transition:transform .12s,border-color .2s;-webkit-tap-highlight-color:transparent}
+.vcard:active{transform:scale(.985)}
+.vthumb{position:relative;width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,#1d2440 0%,#10131f 60%,#0c0c0c 100%);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.vthumb::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 30%,rgba(0,200,79,.18),transparent 55%),radial-gradient(circle at 75% 70%,rgba(255,69,0,.14),transparent 55%)}
+.vplay{position:relative;width:58px;height:58px;border-radius:50%;background:rgba(0,200,79,.92);display:flex;align-items:center;justify-content:center;box-shadow:0 0 28px rgba(0,200,79,.55);animation:ctaPulse 2.5s ease-in-out infinite}
+.vplay svg{width:24px;height:24px;fill:#000;stroke:none;margin-left:3px}
+.vreward{position:absolute;top:10px;right:10px;background:var(--primary);color:var(--primary-fg);font-size:13px;font-weight:800;border-radius:99px;padding:5px 11px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.vlive{position:absolute;top:10px;left:10px;display:inline-flex;align-items:center;gap:5px;background:rgba(12,12,12,.6);border-radius:99px;padding:5px 10px;font-size:10px;font-weight:700;color:#fff;backdrop-filter:blur(4px)}
+.vlive .dot{width:7px;height:7px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 0 rgba(255,69,0,.6);animation:livePulse 1.6s ease-out infinite}
+@keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(255,69,0,.6)}70%{box-shadow:0 0 0 7px rgba(255,69,0,0)}100%{box-shadow:0 0 0 0 rgba(255,69,0,0)}}
+.vduration{position:absolute;bottom:10px;right:10px;background:rgba(12,12,12,.72);color:#fff;font-size:11px;font-weight:600;border-radius:6px;padding:3px 7px;backdrop-filter:blur(4px)}
+.vbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px}
+.vbar-title{font-size:14px;font-weight:700}
+.vbar-sub{font-size:11px;color:var(--muted);margin-top:2px}
+.vbar-cta{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:var(--primary);flex-shrink:0}
+.vbar-cta svg{width:14px;height:14px;stroke:var(--primary);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+
+.vrow{display:flex;align-items:center;gap:12px;border:1px solid var(--border);background:rgba(22,22,22,.5);border-radius:14px;padding:10px;cursor:pointer;transition:transform .12s,border-color .2s;-webkit-tap-highlight-color:transparent}
+.vrow:active{transform:scale(.985)}
+.vrow-thumb{position:relative;width:64px;height:42px;border-radius:9px;flex-shrink:0;background:linear-gradient(135deg,#1d2440,#0c0c0c);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.vrow-thumb svg{width:18px;height:18px;fill:#fff;stroke:none;opacity:.92;margin-left:2px}
+.vrow-info{flex:1;min-width:0}
+.vrow-title{font-size:13px;font-weight:700}
+.vrow-sub{font-size:11px;color:var(--muted);margin-top:2px}
+.vrow-reward{font-size:14px;font-weight:800;color:var(--primary);flex-shrink:0}
+
+.vlock{display:flex;align-items:center;gap:9px;border:1px dashed rgba(0,200,79,.35);background:rgba(0,200,79,.06);border-radius:12px;padding:11px 13px}
+.vlock svg{width:16px;height:16px;stroke:var(--primary);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.vlock span{font-size:11.5px;color:var(--fg);line-height:1.5}
+.vlock b{color:var(--primary)}
+
+.pro-tip{border:1px solid rgba(0,200,79,.22);background:linear-gradient(180deg,var(--card) 0%,#0e0e0e 100%);border-radius:16px;padding:20px;position:relative;overflow:hidden}
+.pro-tip::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--primary),var(--star),var(--hot))}
+.pro-inner{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.pro-left{display:flex;flex-direction:column;gap:9px;flex:1}
+.pro-badge{display:inline-flex;align-items:center;gap:4px;background:var(--muted-bg);border-radius:6px;padding:4px 10px;font-size:11px;font-weight:800;color:var(--star);width:fit-content}
+.pro-badge svg{width:11px;height:11px;fill:var(--star);stroke:none}
+.pro-title{font-size:18px;font-weight:800;line-height:1.25}.pro-title .y{color:var(--star)}
+.pro-body{font-size:12px;color:var(--muted);line-height:1.6}
+.pro-right{text-align:right;flex-shrink:0;padding-top:32px}
+.pro-amount{font-size:20px;font-weight:800;color:var(--primary)}
+.pro-period{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:2px}
+
+.how-grid{display:flex;gap:8px}
+.how-card{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;border:1px solid var(--border);background:rgba(22,22,22,.5);border-radius:12px;padding:16px 10px;text-align:center}
+.how-step{font-size:17px;font-weight:800;color:var(--primary)}
+.how-card svg{width:22px;height:22px;stroke:var(--primary);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.how-title{font-size:12px;font-weight:700;color:var(--fg)}
+.how-desc{font-size:11px;color:var(--muted);line-height:1.45}
+
+.rating{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0}
+.stars{display:flex;gap:3px}.stars svg{width:20px;height:20px;fill:var(--star)}
+.rating-text{font-size:13px;color:var(--muted)}.rating-text strong{color:var(--fg);font-weight:700}
+
+/* payout methods */
+.payouts{display:flex;flex-direction:column;align-items:center;gap:9px;padding:2px 0 6px}
+.payouts-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--muted)}
+.payouts-row{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.pay-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:rgba(22,22,22,.5);border-radius:10px;padding:7px 11px;font-size:11px;font-weight:700;color:var(--fg)}
+.pay-chip svg{width:13px;height:13px;stroke:var(--primary);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* live social proof toast */
+.live-toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(14px);width:calc(100% - 32px);max-width:398px;z-index:45;display:flex;align-items:center;gap:10px;background:rgba(20,20,20,.96);border:1px solid var(--border);border-radius:14px;padding:10px 12px;box-shadow:0 12px 30px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .35s ease,transform .35s ease}
+.live-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.lt-avatar{width:34px;height:34px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff}
+.lt-info{flex:1;min-width:0;line-height:1.35}
+.lt-name{font-size:12px;font-weight:700;color:var(--fg)}
+.lt-name b{color:var(--primary)}
+.lt-time{font-size:10px;color:var(--muted);margin-top:1px}
+.lt-check{width:18px;height:18px;flex-shrink:0;stroke:var(--primary);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+
+.sticky-cta{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;padding:10px 16px 18px;background:linear-gradient(to top,#0c0c0c 60%,transparent);z-index:40}
+.cta-btn{width:100%;border:none;border-radius:18px;background:var(--primary);color:var(--primary-fg);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;font-weight:800;padding:18px 24px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;animation:ctaPulse 2.5s ease-in-out infinite;-webkit-tap-highlight-color:transparent;transition:transform .1s;letter-spacing:-0.2px}
+.cta-btn:active{transform:scale(.96)}
+.cta-btn svg{width:20px;height:20px;stroke:#000;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+
+.modal-overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(12,12,12,.85);backdrop-filter:blur(8px);padding:24px;opacity:0;pointer-events:none;transition:opacity .2s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{width:100%;max-width:360px;background:var(--card);border:1px solid var(--border);border-radius:22px;padding:28px 24px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.6);transform:scale(.9);transition:transform .2s}
+.modal-overlay.open .modal{transform:scale(1)}
+.modal-close{position:absolute;top:14px;right:14px;background:none;border:none;cursor:pointer;color:var(--muted);-webkit-tap-highlight-color:transparent;transition:color .15s}
+.modal-close:hover{color:var(--fg)}
+.modal-close svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.modal-eyebrow{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.15em;color:var(--primary)}
+.modal h2{font-size:21px;font-weight:800;line-height:1.25;letter-spacing:-0.3px}.modal h2 span{color:var(--primary)}
+.modal-body{font-size:13px;color:var(--muted);line-height:1.65}
+.modal-cta{width:100%;border:none;border-radius:14px;background:var(--primary);color:var(--primary-fg);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:15px;font-weight:800;padding:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 0 30px rgba(0,200,79,.3);-webkit-tap-highlight-color:transparent;transition:transform .1s}
+.modal-cta:active{transform:scale(.97)}
+.modal-cta svg{width:18px;height:18px;stroke:#000;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+
+@media (max-width:399px){.feature-offer,.how-card,.pro-tip{border-radius:16px}.hero h1{font-size:24px}.offer-copy .title-line{font-size:14px}.offer-value .amount{font-size:18px}}
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="header f0">
+    <div class="logo-wrap">
+      <img src="/assets/testerup.png" alt="Empfohlen" class="logo-img"/>
+      <span class="logo-name">Empfohlen</span>
+    </div>
+    <div class="timer">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span class="timer-label">Bonus läuft ab in&nbsp;</span>
+      <span class="timer-time" id="timer">20:00</span>
+    </div>
+  </div>
+
+  <div class="trust-wrap f1">
+    <div class="trust-badge">
+      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      <span class="trust-text">Vertraut von 50.000+ Nutzern in Deutschland 🇩🇪</span>
+    </div>
+  </div>
+
+  <div class="hero f2">
+    <h1>Werde bezahlt fürs <span>Ansehen von Videos</span></h1>
+    <p>Verwandle deine Bildschirmzeit in echtes Geld. Schließe dich Tausenden von Nutzern an, die jeden Tag fürs Videos schauen Belohnungen verdienen.</p>
+  </div>
+
+  <div class="pills f3">
+    <div class="pill"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Sofortige Auszahlungen</span></div>
+    <div class="pill"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg><span>Täglich neue Videos</span></div>
+    <div class="pill"><svg viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg><span>Tägliche Boni</span></div>
+    <div class="pill"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Sicher &amp; Seriös</span></div>
+  </div>
+
+  <div class="f4" style="display:flex;flex-direction:column;gap:10px">
+    <span class="section-label">Videos für dich bereit</span>
+    <div class="video-feed">
+
+      <div class="vcard video-tap">
+        <div class="vthumb">
+          <span class="vlive"><span class="dot"></span>JETZT VERFÜGBAR</span>
+          <span class="vreward">+€0,75</span>
+          <div class="vplay"><svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg></div>
+          <span class="vduration">0:32</span>
+        </div>
+        <div class="vbar">
+          <div>
+            <div class="vbar-title">Video ansehen &amp; verdienen</div>
+            <div class="vbar-sub">Über 1.240 neue Videos heute hinzugefügt</div>
+          </div>
+          <span class="vbar-cta">Ansehen<svg viewBox="0 0 24 24"><polyline points="5 12 19 12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </div>
+
+      <div class="vrow video-tap">
+        <div class="vrow-thumb"><svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg></div>
+        <div class="vrow-info">
+          <div class="vrow-title">Trending-Clip</div>
+          <div class="vrow-sub">0:45 · in der Warteschlange</div>
+        </div>
+        <span class="vrow-reward">+€0,60</span>
+      </div>
+
+      <div class="vrow video-tap">
+        <div class="vrow-thumb"><svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg></div>
+        <div class="vrow-info">
+          <div class="vrow-title">Bonus-Video</div>
+          <div class="vrow-sub">1:10 · in der Warteschlange</div>
+        </div>
+        <span class="vrow-reward">+€0,90</span>
+      </div>
+
+      <div class="vlock">
+        <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span>Schließe <b>2–3 kurze Deals</b> ab, um unbegrenzt Videos freizuschalten und sofort zu verdienen.</span>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="pro-tip f5">
+    <div class="pro-inner">
+      <div class="pro-left">
+        <span class="pro-badge"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>PROFI-TIPP</span>
+        <div class="pro-title">Schalte "<span class="y">Videos ansehen &amp; verdienen</span>" frei<br/></div>
+        <p class="pro-body">Schließe 2–3 Startangebote ab, um die Video-Funktion freizuschalten und noch mehr zu verdienen!</p>
+      </div>
+      <div class="pro-right">
+        <div class="pro-amount">+€200–€300</div>
+        <div class="pro-period">Pro Woche</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="f6" style="display:flex;flex-direction:column;gap:10px">
+    <span class="section-label">Wie es funktioniert</span>
+    <div class="how-grid">
+      <div class="how-card">
+        <div class="how-step">1</div>
+        <svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+        <div class="how-title">Angebot auswählen</div>
+        <div class="how-desc">Wähle ein Startangebot und schließe den ersten Schritt ab.</div>
+      </div>
+      <div class="how-card">
+        <div class="how-step">2</div>
+        <svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+        <div class="how-title">Deals erledigen</div>
+        <div class="how-desc">Schalte nach 2–3 kurzen Deals die Video-Funktion frei.</div>
+      </div>
+      <div class="how-card">
+        <div class="how-step">3</div>
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+        <div class="how-title">Videos ansehen</div>
+        <div class="how-desc">Sieh dir Videos an und lass dir deine Belohnungen schnell auszahlen.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rating f7">
+    <div class="stars">
+      <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    </div>
+    <div class="rating-text"><strong>4.8/5</strong> bei 251k+ Bewertungen</div>
+  </div>
+
+  <div class="payouts">
+    <span class="payouts-label">Auszahlung via</span>
+    <div class="payouts-row">
+      <span class="pay-chip"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>PayPal</span>
+      <span class="pay-chip"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 15h4"/></svg>Amazon-Gutschein</span>
+      <span class="pay-chip"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>Banküberweisung</span>
+    </div>
+  </div>
+</div>
+
+<div class="live-toast" id="liveToast">
+  <div class="lt-avatar" id="ltAvatar">L</div>
+  <div class="lt-info">
+    <div class="lt-name" id="ltName"></div>
+    <div class="lt-time" id="ltTime">gerade eben</div>
+  </div>
+  <svg class="lt-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+</div>
+
+<div class="sticky-cta">
+  <button class="cta-btn" id="openModalBtn" type="button">
+    Jetzt Geld verdienen
+    <svg viewBox="0 0 24 24"><polyline points="5 12 19 12"/><polyline points="12 5 19 12 12 19"/></svg>
+  </button>
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalBody">
+    <button class="modal-close" id="modalClose" aria-label="Close">
+      <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="modal-eyebrow">Bevor du gehst</div>
+    <h2 id="modalTitle">Schließe zuerst <span>2–3 kurze Deals</span> ab</h2>
+    <p class="modal-body" id="modalBody">Dadurch wird die Funktion "Videos ansehen &amp; verdienen" auf TesterUp freigeschaltet.</p>
+    <button class="modal-cta" id="continueBtn" type="button">Weiter<svg viewBox="0 0 24 24"><polyline points="5 12 19 12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+  </div>
+</div>
+
+<script>
+(function(){
+  // 1. Link-ul tău de bază (fără parametri)
+  var baseUrl = 'https://taprkr.com/r/eyJ0IjoiZW1wZm9obGVuIiwidGlkIjoiYzI0YWM4MGZiZTViNzkyYjZhNGE4MTQ5YWFlNmQ3ZDgiLCJ0cyI6MTc3ODE4MDgwMjE0NH0';
+  var redirectUrl = new URL(baseUrl);
+
+  // 2. Extragem parametrii din URL-ul curent (ex: www.domeniu.com?s2=ASD)
+  var urlParams = new URLSearchParams(window.location.search);
+  var s2Value = urlParams.get('s2');
+
+  // 3. Dacă parametrul 's2' există, îl adăugăm în link-ul de redirecționare
+  if (s2Value) {
+      redirectUrl.searchParams.set('s1', s2Value);
+  }
+
+  // 4. Adăugăm mereu parametrul obligatoriu 'feb=1'
+  redirectUrl.searchParams.set('feb', '1');
+
+  // Salvăm link-ul final generat
+  var AFFILIATE_URL = redirectUrl.toString();
+
+  // Restul codului rămâne neschimbat
+  var timerEl=document.getElementById('timer');
+  var seconds=20*60;
+  var modalOverlay=document.getElementById('modalOverlay');
+  var openModalBtn=document.getElementById('openModalBtn');
+  var modalClose=document.getElementById('modalClose');
+  var continueBtn=document.getElementById('continueBtn');
+  var offerCards=document.querySelectorAll('.video-tap');
+
+  function renderTimer(){
+    var m=String(Math.floor(seconds/60)).padStart(2,'0');
+    var s=String(seconds%60).padStart(2,'0');
+    timerEl.textContent=m+':'+s;
+  }
+  renderTimer();
+  setInterval(function(){
+    if(seconds>0){ seconds--; }
+    else { seconds = (14 + Math.floor(Math.random()*6))*60; } // reset 14-19 min, fără dead-state
+    renderTimer();
+  },1000);
+
+  function openModal(){ modalOverlay.classList.add('open'); document.body.style.overflow='hidden'; }
+  function closeModal(){ modalOverlay.classList.remove('open'); document.body.style.overflow=''; }
+
+  openModalBtn.addEventListener('click',openModal);
+  modalClose.addEventListener('click',closeModal);
+  modalOverlay.addEventListener('click',function(e){ if(e.target===modalOverlay) closeModal(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeModal(); });
+  
+  // Aici se face redirecționarea cu noul link format
+  continueBtn.addEventListener('click',function(){ window.location.href=AFFILIATE_URL; });
+  offerCards.forEach(function(card){ card.addEventListener('click', openModal); });
+
+  // Live social proof toast
+  var toast=document.getElementById('liveToast');
+  var ltAvatar=document.getElementById('ltAvatar');
+  var ltName=document.getElementById('ltName');
+  var ltTime=document.getElementById('ltTime');
+  var colors=['#00c84f','#ff4500','#3a8dff','#f5c518','#9b5cf6','#e0529c'];
+  var people=[
+    {n:'Lena',c:'Berlin'},{n:'Jonas',c:'München'},{n:'Mia',c:'Wien'},
+    {n:'Leon',c:'Hamburg'},{n:'Emma',c:'Köln'},{n:'Paul',c:'Graz'},
+    {n:'Sophie',c:'Frankfurt'},{n:'Noah',c:'Stuttgart'},{n:'Hannah',c:'Linz'},
+    {n:'Felix',c:'Düsseldorf'},{n:'Marie',c:'Leipzig'},{n:'Luca',c:'Salzburg'}
+  ];
+  var times=['gerade eben','vor 1 Min.','vor 2 Min.','vor 4 Min.','vor 6 Min.'];
+  // fraze: payout efectiv + angle de watching videos
+  var templates=[
+    function(n,c,a){ return n+' aus '+c+' hat sich <b>€'+a+'</b> fürs Videoschauen via PayPal auszahlen lassen'; },
+    function(n,c,a){ return n+' aus '+c+' hat <b>€'+a+'</b> mit Videos verdient &amp; per PayPal kassiert'; },
+    function(n,c,a){ return n+' aus '+c+' hat <b>€'+a+'</b> durchs Ansehen von Videos abgehoben'; },
+    function(n,c,a){ return n+' aus '+c+' hat sich <b>€'+a+'</b> aus Video-Belohnungen überweisen lassen'; },
+    function(n,c,a){ return 'Video-Auszahlung an '+n+' aus '+c+': <b>€'+a+'</b> ✓'; }
+  ];
+
+  function showToast(){
+    var p=people[Math.floor(Math.random()*people.length)];
+    var amount=(Math.random()*65+15).toFixed(2).replace('.',','); // €15–€80, sumă de payout credibilă & atractivă
+    var tpl=templates[Math.floor(Math.random()*templates.length)];
+    ltAvatar.textContent=p.n.charAt(0);
+    ltAvatar.style.background=colors[Math.floor(Math.random()*colors.length)];
+    ltName.innerHTML=tpl(p.n,p.c,amount);
+    ltTime.textContent=times[Math.floor(Math.random()*times.length)];
+    toast.classList.add('show');
+    setTimeout(function(){ toast.classList.remove('show'); },4200);
+  }
+  setTimeout(showToast,3500);
+  setInterval(showToast,8500);
+})();
+</script>
+
+</body>
+</html>
